@@ -1,0 +1,446 @@
+/* Reset e Variáveis CSS */
+:root {
+    --primaria: #0066CC;
+    --secundaria: #FF9900;
+    --escura: #003366;
+    --clara: #F5F7FA;
+    --sucesso: #28a745;
+    --perigo: #dc3545;
+    --texto: #333333;
+    --texto-claro: #666666;
+    --borda: #E1E5E9;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --raio: 8px;
+    --transicao: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: #f9fafb;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(135deg, var(--escura) 0%, var(--primaria) 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.conteiner-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logotipo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logotipo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logotipo span {
+    color: var(--secundaria);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.botao-menu-movel {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transicao);
+    padding: 5px 0;
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--secundaria);
+}
+
+nav a.ativo {
+    color: var(--secundaria);
+}
+
+nav a.ativo::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--secundaria);
+    border-radius: 3px;
+}
+
+.item-utilizador {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nome-utilizador {
+    color: white;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.botao-sair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--raio);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+    white-space: nowrap;
+}
+
+.botao-sair:hover {
+    background: var(--secundaria);
+    border-color: var(--secundaria);
+}
+
+/* Secção de apresentação */
+.apresentacao {
+    background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 102, 204, 0.85));
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.apresentacao h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.apresentacao p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+/* Conteúdo principal - MODIFICADO */
+.conteudo-principal {
+    display: block; /* Alterado de grid para block */
+    margin-bottom: 3rem;
+}
+
+/* Secção de Notícias - MODIFICADO */
+.titulo-noticia {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--escura);
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--secundaria);
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+}
+
+.grade-noticias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    max-width: 1200px; /* Limita a largura máxima */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+    padding: 0 1rem; /* Adiciona padding nas laterais */
+}
+
+/* Restante do CSS permanece EXATAMENTE igual */
+.cartao-noticia {
+    background: white;
+    border-radius: var(--raio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+}
+
+.cartao-noticia:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.cartao-noticia img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.conteudo-noticia {
+    padding: 1.5rem;
+}
+
+.categoria-noticia {
+    display: inline-block;
+    background-color: var(--primaria);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.categoria-noticia.analise {
+    background-color: var(--sucesso);
+}
+
+.categoria-noticia.cambio {
+    background-color: #9C27B0;
+}
+
+.categoria-noticia.imobiliario {
+    background-color: #FF5722;
+}
+
+.categoria-noticia.cripto {
+    background-color: #FFC107;
+    color: var(--texto);
+}
+
+.titulo-noticia-cartao {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--escura);
+}
+
+.resumo-noticia {
+    color: var(--texto-claro);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.data-noticia {
+    font-size: 0.85rem;
+    color: var(--texto-claro);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Categorias */
+.categorias {
+    margin-bottom: 2rem;
+    text-align: center; 
+}
+
+.lista-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.botao-categoria {
+    padding: 0.6rem 1.2rem;
+    background-color: white;
+    border: 2px solid var(--borda);
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.botao-categoria:hover, .botao-categoria.ativo {
+    background-color: var(--primaria);
+    color: white;
+    border-color: var(--primaria);
+}
+
+/* Secção de Taxas */
+.taxas {
+    background: white;
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.item-taxa {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.item-taxa:last-child {
+    border-bottom: none;
+}
+
+.nome-taxa {
+    font-weight: 600;
+}
+
+.valor-taxa {
+    font-weight: 700;
+    color: var(--primaria);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--escura);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: 3rem;
+}
+
+.conteudo-rodape {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.coluna-rodape h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--secundaria);
+}
+
+.coluna-rodape ul {
+    list-style: none;
+}
+
+.coluna-rodape ul li {
+    margin-bottom: 0.8rem;
+}
+
+.coluna-rodape a {
+    color: #CCCCCC;
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+.coluna-rodape a:hover {
+    color: white;
+}
+
+.direitos-autorais {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #AAAAAA;
+    font-size: 0.9rem;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .conteudo-principal {
+        grid-template-columns: 1fr;
+    }
+    
+    .conteudo-rodape {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--escura);
+        flex-direction: column;
+        padding: 1rem 0;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav ul.mostrar {
+        display: flex;
+    }
+    
+    nav ul li {
+        margin: 0;
+        text-align: center;
+    }
+
+    .item-utilizador {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        flex-direction: column;
+        padding: 0.75rem 0 0;
+        margin-top: 0.5rem;
+    }
+
+    .botao-menu-movel {
+        display: block;
+    }
+    
+    .apresentacao h2 {
+        font-size: 2rem;
+    }
+    
+    .grade-noticias {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .conteudo-rodape {
+        grid-template-columns: 1fr;
+    }
+    
+    .lista-categorias {
+        justify-content: center;
+    }
+}

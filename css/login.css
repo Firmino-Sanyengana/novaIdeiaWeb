@@ -1,0 +1,450 @@
+/* ============================================================
+   VARIÁVEIS E RESET
+   ============================================================ */
+:root {
+    /* Cores Principais */
+    --primaria: #0066CC;
+    --primaria-hover: #0052A3;
+    --secundaria: #FF9900;
+    --escura: #003366;
+    --clara: #F5F7FA;
+    
+    /* Cores de Estado */
+    --sucesso: #28a745;
+    --sucesso-bg: #eaf7ec;
+    --perigo: #dc3545;
+    --perigo-bg: #fdecea;
+    
+    /* Cores de Texto */
+    --texto: #333333;
+    --texto-claro: #666666;
+    --texto-branco: #ffffff;
+    
+    /* Cores de Borda */
+    --borda: #E1E5E9;
+    --borda-foco: #0066CC;
+    
+    /* Espaçamento e Sombra */
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --sombra-cartao: 0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    /* Bordas */
+    --raio: 8px;
+    --raio-pequeno: 5px;
+    
+    /* Transições */
+    --transicao: all 0.3s ease;
+    --transicao-rapida: all 0.15s ease;
+    
+    /* Tipografia */
+    --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --tamanho-base: 1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL
+   ============================================================ */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--escura) 0%, var(--primaria) 100%);
+}
+
+/* ============================================================
+   CARTÃO DE LOGIN
+   ============================================================ */
+.cartao-login {
+    width: 100%;
+    max-width: 420px;
+    background: var(--texto-branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-cartao);
+    padding: 2rem;
+}
+
+/* ============================================================
+   LOGOTIPO
+   ============================================================ */
+.logotipo-login {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.logotipo-login h1 {
+    font-size: 1.6rem;
+    color: var(--escura);
+}
+
+.logotipo-login h1 span {
+    color: var(--secundaria);
+}
+
+.logotipo-login p {
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* ============================================================
+   ABAS (ENTRAR / CRIAR CONTA)
+   ============================================================ */
+.abas-login {
+    display: flex;
+    background: var(--clara);
+    border-radius: var(--raio);
+    padding: 4px;
+    margin-bottom: 1.25rem;
+    gap: 4px;
+}
+
+.aba {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--raio-pequeno);
+    font-weight: 600;
+    color: var(--texto-claro);
+    cursor: pointer;
+    transition: var(--transicao);
+    font-size: 0.95rem;
+}
+
+.aba:hover:not(.ativa) {
+    background: rgba(0, 102, 204, 0.08);
+    color: var(--primaria);
+}
+
+.aba.ativa {
+    background: var(--primaria);
+    color: var(--texto-branco);
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+/* ============================================================
+   MENSAGEM DE FEEDBACK
+   ============================================================ */
+.mensagem {
+    padding: 0.75rem 1rem;
+    border-radius: var(--raio);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.mensagem:not([hidden]) {
+    display: block;
+}
+
+.mensagem.erro {
+    background: var(--perigo-bg);
+    color: var(--perigo);
+    border: 1px solid #f5c2c0;
+}
+
+.mensagem.sucesso {
+    background: var(--sucesso-bg);
+    color: var(--sucesso);
+    border: 1px solid #bfe6c5;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   FORMULÁRIOS - BASE COMUM
+   ============================================================ */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ============================================================
+   FORMULÁRIO DE LOGIN
+   ============================================================ */
+#formularioLogin {
+    /* Estilos específicos do login */
+}
+
+/* ============================================================
+   FORMULÁRIO DE REGISTO
+   ============================================================ */
+#formularioRegisto {
+    /* Estilos específicos do registo */
+}
+
+/* ============================================================
+   CAMPOS DE FORMULÁRIO
+   ============================================================ */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.campo input {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    font-size: var(--tamanho-base);
+    transition: var(--transicao-rapida);
+    font-family: var(--fonte-principal);
+}
+
+.campo input:hover {
+    border-color: #c0c8d0;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--borda-foco);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+}
+
+.campo input::placeholder {
+    color: #b0b8c0;
+    font-size: 0.95rem;
+}
+
+/* ============================================================
+   CAMPO DE SENHA COM BOTÃO DE MOSTRAR
+   ============================================================ */
+.campo-senha {
+    position: relative;
+    display: flex;
+}
+
+.campo-senha input {
+    flex: 1;
+    padding-right: 2.5rem;
+}
+
+.alternar-senha {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--texto-claro);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.4rem;
+    border-radius: 50%;
+    transition: var(--transicao-rapida);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alternar-senha:hover {
+    color: var(--primaria);
+    background: rgba(0, 102, 204, 0.08);
+}
+
+.alternar-senha:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+/* ============================================================
+   CHECKBOX - MANTER SESSÃO
+   ============================================================ */
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--texto-claro);
+    cursor: pointer;
+    user-select: none;
+}
+
+.lembrar input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primaria);
+    cursor: pointer;
+}
+
+/* ============================================================
+   BOTÃO PRIMÁRIO
+   ============================================================ */
+.botao-primario {
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--raio);
+    background: var(--primaria);
+    color: var(--texto-branco);
+    font-size: var(--tamanho-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+    font-family: var(--fonte-principal);
+    letter-spacing: 0.3px;
+}
+
+.botao-primario:hover {
+    background: var(--primaria-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.botao-primario:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.botao-primario:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.rodape-login {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--texto-claro);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borda);
+}
+
+/* ============================================================
+   ESTADOS DE VALIDAÇÃO DOS CAMPOS
+   ============================================================ */
+.campo input:invalid:not(:placeholder-shown) {
+    border-color: var(--perigo);
+}
+
+.campo input:invalid:not(:placeholder-shown):focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+.campo input:valid:not(:placeholder-shown) {
+    border-color: var(--sucesso);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 480px) {
+    .cartao-login {
+        padding: 1.5rem;
+    }
+
+    .logotipo-login h1 {
+        font-size: 1.4rem;
+    }
+
+    .aba {
+        font-size: 0.85rem;
+        padding: 0.5rem;
+    }
+
+    .campo input {
+        font-size: 0.95rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .botao-primario {
+        font-size: 0.95rem;
+        padding: 0.7rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .cartao-login {
+        padding: 1rem;
+    }
+
+    .abas-login {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .aba {
+        padding: 0.4rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================================
+   ANIMAÇÕES DE TRANSIÇÃO ENTRE FORMULÁRIOS
+   ============================================================ */
+.formulario[hidden] {
+    display: none;
+}
+
+.formulario:not([hidden]) {
+    display: flex;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================================
+   ACESSIBILIDADE - FOCUS VISIBLE
+   ============================================================ */
+:focus-visible {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+.texto-centro {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 0.5rem;
+}
+
+.mb-1 {
+    margin-bottom: 0.5rem;
+}

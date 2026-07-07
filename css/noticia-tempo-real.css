@@ -1,0 +1,121 @@
+/* Variáveis da paleta de cores */
+:root {
+    --primaria: #0066CC;
+    --secundaria: #FF9900;
+    --escura: #003366;
+    --clara: #F5F7FA;
+    --sucesso: #28a745;
+    --perigo: #dc3545;
+    --texto: #333333;
+    --texto-claro: #666666;
+    --borda: #E1E5E9;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --sombra-forte: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --raio: 12px;
+    --transicao: all 0.3s ease;
+}
+
+/* Estilos originais aprimorados */
+.noticias-tempo-real {
+    background: linear-gradient(135deg, rgba(0, 51, 102, 0.05) 0%, rgba(0, 102, 204, 0.05) 100%);
+    padding: 40px 0;
+    margin-top: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#noticiasTempoReal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.noticia-item {
+    background-color: #ffffff;
+    border-left: 5px solid var(--primaria);
+    padding: 20px 25px;
+    border-radius: var(--raio);
+    transition: var(--transicao);
+    box-shadow: var(--sombra);
+    position: relative;
+    overflow: hidden;
+}
+
+.noticia-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-forte);
+    border-left-color: var(--secundaria);
+}
+
+/* Efeito sutil ao passar o mouse */
+.noticia-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 102, 204, 0.03) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.noticia-item:hover::before {
+    opacity: 1;
+}
+
+.noticia-item a {
+    text-decoration: none;
+    color: var(--escura);
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.2s ease;
+    line-height: 1.4;
+}
+
+.noticia-item a:hover {
+    color: var(--primaria);
+    text-decoration: none;
+}
+
+/* Indicador visual de link */
+.noticia-item a::after {
+    content: '→';
+    margin-left: 8px;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s ease;
+    display: inline-block;
+    color: var(--secundaria);
+}
+
+.noticia-item a:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.noticia-item p {
+    margin: 8px 0 0;
+    color: var(--texto-claro);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Badge de categoria opcional */
+.noticia-item .categoria {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--primaria) 0%, var(--secundaria) 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Finanças Angola</title>
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="pagina-login">
+        <div class="cartao-login">
+
+            <div class="logotipo-login">
+                <h1>Finanças<span>Angola</span></h1>
+                <p>Notícias e ferramentas financeiras para Angola</p>
+            </div>
+
+            <!-- Abas: Entrar / Criar conta -->
+            <div class="abas-login" role="tablist">
+                <button class="aba ativa" id="abaEntrar" role="tab" aria-selected="true">Entrar</button>
+                <button class="aba" id="abaRegistar" role="tab" aria-selected="false">Criar conta</button>
+            </div>
+
+            <!-- Mensagem de feedback -->
+            <div class="mensagem" id="mensagemFeedback" hidden></div>
+
+            <!-- Formulário de Login -->
+            <form id="formularioLogin" class="formulario" novalidate>
+                <div class="campo">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" autocomplete="email" placeholder="teu@email.com" required>
+                </div>
+                <div class="campo">
+                    <label for="loginSenha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="loginSenha" autocomplete="current-password" placeholder="••••••••" required>
+                        <button type="button" class="alternar-senha" data-alvo="loginSenha" aria-label="Mostrar senha">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <label class="lembrar">
+                    <input type="checkbox" id="loginLembrar" checked>
+                    Manter sessão iniciada neste dispositivo
+                </label>
+                <button type="submit" class="botao-primario">Entrar</button>
+            </form>
+
+            <!-- Formulário de Registo -->
+            <form id="formularioRegisto" class="formulario" novalidate hidden>
+                <div class="campo">
+                    <label for="registoNome">Nome</label>
+                    <input type="text" id="registoNome" autocomplete="name" placeholder="O teu nome" required>
+                </div>
+                <div class="campo">
+                    <label for="registoEmail">E-mail</label>
+                    <input type="email" id="registoEmail" autocomplete="email" placeholder="o.teu@email.com" required>
+                </div>
+                <div class="campo">
+                    <label for="registoSenha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="registoSenha" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+                        <button type="button" class="alternar-senha" data-alvo="registoSenha" aria-label="Mostrar senha">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label for="registoConfirmarSenha">Confirmar senha</label>
+                    <input type="password" id="registoConfirmarSenha" autocomplete="new-password" placeholder="Repete a senha" required>
+                </div>
+                <button type="submit" class="botao-primario">Criar conta</button>
+            </form>
+
+            
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

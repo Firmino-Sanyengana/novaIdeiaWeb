@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Finanças Angola | Notícias e Ferramentas Financeiras</title>
+
+    <link rel="stylesheet" href="css/calculadora.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/auth.js"></script>
+    <script>Auth.exigirAutenticacao();</script>
+
+</head>
+<body>
+    <div class="container-calculadora">
+        <!-- Cabeçalho da calculadora -->
+        <header class="cabecalho-calculadora">
+            <div class="logotipo">
+                <h1>Finanças<span>Angola</span></h1>
+            </div>
+            <div class="acoes-cabecalho">
+                <a href="index.html" class="botao-voltar">
+                    <i class="fas fa-arrow-left"></i> Voltar ao Site
+                </a>
+                <button id="botaoSair" class="botao-voltar botao-sair-calc" title="Terminar sessão">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <main class="conteudo-calculadora">
+            <div class="calculadora-completa">
+
+                <!--  entrada de dados -->
+   
+                <section class="painel-entrada">
+                    <h2><i class="fas fa-calculator"></i> Calculadora de Juros Compostos</h2>
+                    <p class="descricao-calculadora">
+                        Calcule o crescimento do seu investimento com juros compostos e visualize a evolução ao longo do tempo.
+                    </p>
+                    
+                    <form class="formulario-calculadora" id="formularioJuros">
+                        <div class="grupo-formulario">
+                            <label for="capital">
+                                <i class="fas fa-money-bill-wave"></i> Capital Inicial (AOA)
+                                <span>Valor inicial do investimento</span>
+                            </label>
+                            <input type="number" id="capital" min="0" step="1000" value="1000000" required>
+                            <div class="atalhos-valores">
+                                <button type="button" class="atalho" data-valor="500000">500.000</button>
+                                <button type="button" class="atalho" data-valor="1000000">1.000.000</button>
+                                <button type="button" class="atalho" data-valor="5000000">5.000.000</button>
+                            </div>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label for="taxa">
+                                <i class="fas fa-percentage"></i> Taxa de Juros Anual (%)
+                                <span>Taxa de rendimento anual esperada</span>
+                            </label>
+                            <input type="number" id="taxa" min="0" step="0.1" value="15" required>
+                            <div class="intervalo-taxa">
+                                <input type="range" id="taxaRange" min="1" max="50" step="0.1" value="15">
+                                <div class="valores-range">
+                                    <span>1%</span>
+                                    <span>50%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label for="periodo">
+                                <i class="fas fa-calendar-alt"></i> Período (Anos)
+                                <span>Tempo total do investimento</span>
+                            </label>
+                            <input type="number" id="periodo" min="1" max="50" value="5" required>
+                            <div class="intervalo-periodo">
+                                <input type="range" id="periodoRange" min="1" max="50" value="5">
+                                <div class="valores-range">
+                                    <span>1 ano</span>
+                                    <span>50 anos</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label for="periodicidade">
+                                <i class="fas fa-calendar-week"></i> Periodicidade
+                                <span>Frequência de capitalização dos juros</span>
+                            </label>
+                            <select id="periodicidade">
+                                <option value="12">Mensal (12x ao ano)</option>
+                                <option value="4">Trimestral (4x ao ano)</option>
+                                <option value="2">Semestral (2x ao ano)</option>
+                                <option value="1">Anual (1x ao ano)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grupo-formulario opcoes">
+                            <label>
+                                <input type="checkbox" id="ajusteInflacao">
+                                <i class="fas fa-chart-line"></i> Ajustar pela inflação angolana (22.1%)
+                            </label>
+                           
+                        </div>
+                        
+                        <button type="button" class="botao-calcular" id="botaoCalcular">
+                            <i class="fas fa-chart-bar"></i> Calcular e Gerar Gráfico
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Painel de resultados e gráfico -->
+                <section class="painel-resultado">
+                    <div class="resultados-resumidos">
+                        <h3><i class="fas fa-chart-pie"></i> Resumo do Investimento</h3>
+                        <div id="conteudoResultado">
+                            <div class="resultado-placeholder">
+                                <i class="fas fa-chart-line"></i>
+                                <p>Preencha os dados e clique em calcular para ver os resultados e o gráfico.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grafico-container">
+                        <h3><i class="fas fa-chart-line"></i> Evolução do Investimento</h3>
+                        <div class="controles-grafico">
+                            <button class="botao-controle ativo" data-tipo="montante">Montante Total</button>
+                            <button class="botao-controle" data-tipo="juros">Juros Acumulados</button>
+                            <button class="botao-controle" data-tipo="capital">Capital Investido</button>
+                        </div>
+                        <canvas id="graficoJuros"></canvas>
+                        <div class="legenda-grafico" id="legendaGrafico"></div>
+                    </div>
+                    
+                    <div class="tabela-resultados">
+                        <h3><i class="fas fa-table"></i> Detalhamento por Ano</h3>
+                        <div class="tabela-container">
+                            <table id="tabelaDetalhada">
+                                <thead>
+                                    <tr>
+                                        <th>Ano</th>
+                                        <th>Capital</th>
+                                        <th>Juros</th>
+                                        <th>Montante</th>
+                                        <th>Crescimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Preenchido por JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Area de informações -->
+            <aside class="informacoes-laterais">
+                <div class="cartao-informacao">
+                    <h4><i class="fas fa-lightbulb"></i> Dicas de Investimento</h4>
+                    <ul>
+                        <li>Juros compostos são mais eficazes em períodos longos</li>
+                        <li>Comece a investir o mais cedo possível</li>
+                        <li>Considere reinvestir os juros obtidos</li>
+                        <li>Diversifique seus investimentos</li>
+                    </ul>
+                </div>
+            <!-- Area das taxas -->   
+                <div class="cartao-informacao">
+                    <h4><i class="fas fa-lightbulb"></i> Taxas de Referência</h4>
+                    <ul>
+                        <li>Inflação (Último ano)  -  22.1%  </li>
+                        <li>Taxa BNA (2024)        -  19.5%  </li>
+                        <li>Câmbio USD/AOA         -  865,50 </li>
+                        <li>Câmbio EUR/AOA         -  945,20 </li>
+                        <li>Taxa BODIVA            -  14.2% </li>
+                    </ul>
+                </div>                
+                
+            </aside>
+        </main>
+
+    </div>
+
+    <script src="js/calculadora-grafico.js"></script>
+    <script src="js/sessao.js"></script>
+</body>
+</html>

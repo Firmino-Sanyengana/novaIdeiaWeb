@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças Angola | Notícias e Ferramentas Financeiras</title>
+
+    <link rel="stylesheet" href="css/index.css">
+
+    <link rel="stylesheet" href="css/noticia-tempo-real.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="js/auth.js"></script>
+    <script>Auth.exigirAutenticacao();</script>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="contenedor conteiner-cabecalho">
+            <div class="logotipo">
+                <h1>Finanças<span>Angola</span></h1>
+            </div>
+                       
+            <button class="botao-menu-movel" id="botaoMenuMovel" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuNavegacao">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul id="menuNavegacao">
+                    <li><a href="#" class="ativo">Início</a></li>
+                    <li><a href="#noticias">Notícias</a></li>
+                    <li><a href="calculadora.html">Calculadora</a></li>
+                    <li class="item-utilizador">
+                        <span id="nomeUtilizador" class="nome-utilizador"></span>
+                        <button id="botaoSair" class="botao-sair" title="Terminar sessão">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </li>
+               </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secção de apresentação -->
+    <section class="apresentacao">
+        <div class="contenedor">
+            <h2>Mercado Financeiro Angolano: Notícias e Ferramentas para Investidores</h2>
+            <p>Fique actualizado com as últimas notícias do BNA, BODIVA, câmbio, impostos e calcule seus investimentos com nossas ferramentas financeiras.</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <div class="contenedor">
+        <div class="conteudo-principal">
+            
+            <section class="noticias">
+                <h2 class="titulo-noticia" id="noticias">Últimas Notícias</h2>
+                
+                <div class="categorias">
+                    <div class="lista-categorias">
+                        <button class="botao-categoria ativo" data-category="todas">Todas</button>
+                        <button class="botao-categoria" data-category="bna">BNA</button>
+                        <button class="botao-categoria" data-category="bodiva">BODIVA</button>
+                        <button class="botao-categoria" data-category="impostos">Impostos</button>
+                        <button class="botao-categoria" data-category="cambio">Câmbio</button>
+                        <button class="botao-categoria" data-category="imobiliario">Imobiliário</button>
+                        <button class="botao-categoria" data-category="cripto">Criptomoedas</button>
+                    </div>
+                </div>
+                
+                <div class="grade-noticias" id="gradeNoticias">
+                    <!-- via JavaScript -->
+                </div>
+            </section>
+          
+           
+        </div>
+    </div>
+   
+     <!-- Notícias do Mercado Financeiro em Angola de outras paginas -->
+   
+    <section class="noticias-tempo-real">
+         <h5 class="titulo-noticia" id="noticias">Notícias Fresca </h5>      
+        <div class="contenedor">
+            <div id="noticiasTempoReal">
+                <p>Carregando notícias...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="contenedor">
+            <div class="conteudo-rodape">
+                <div class="coluna-rodape">
+                    <h4>Finanças Angola</h4>
+                    <p>O portal líder em notícias e ferramentas financeiras para Angola. Informação confiável e atualizada para investidores.</p>
+                </div>
+                
+                <div class="coluna-rodape">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="#">Banco Nacional de Angola</a></li>
+                        <li><a href="#">BODIVA</a></li>
+                        <li><a href="#">Impostos</a></li>
+                        <li><a href="#">Câmbio</a></li>
+                        <li><a href="#">Imobiliário</a></li>
+                    </ul>
+                </div>
+                
+                <div class="coluna-rodape">
+                    <h4>Ferramentas</h4>
+                    <ul>
+                        <li><a href="calculadora.html">Calculdora de Juros Compostos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="coluna-rodape">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li> info@financasangola.ao </li>
+                        <li> +244 941 064 614 </li>
+                        <li> Luanda, Angola </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="direitos-autorais">
+                <p>&copy; 2026 Finanças Angola. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/noticia.js"></script>
+    <script src="js/noticia-tempo-real.js"></script>
+    <script src="js/sessao.js"></script>
+
+</body>
+</html>
